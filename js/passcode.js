@@ -15,7 +15,18 @@
         return;
     }
 
-    input.focus();
+    function showGallery() {
+        gate.remove();
+        document.body.classList.remove("passcode-locked");
+        gallery.classList.add("love-gallery-visible");
+    }
+
+    var alreadyUnlocked = sessionStorage.getItem("storyUnlocked") === "true";
+    if (alreadyUnlocked) {
+        showGallery();
+    } else {
+        input.focus();
+    }
 
     function setMusicState(isPlaying) {
         musicToggle.classList.toggle("music-playing", isPlaying);
@@ -66,13 +77,12 @@
         input.classList.remove("passcode-error");
 
         if (input.value === passcode) {
+            sessionStorage.setItem("storyUnlocked", "true");
             gate.classList.add("passcode-gate-hidden");
             document.body.classList.remove("passcode-locked");
             gallery.classList.add("love-gallery-visible");
             playSong();
-            window.setTimeout(function () {
-                gate.remove();
-            }, 500);
+            window.location.assign("heart.html");
             return;
         }
 
